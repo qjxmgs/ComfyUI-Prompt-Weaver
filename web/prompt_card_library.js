@@ -1509,6 +1509,26 @@ export function openPromptCardLibraryMenu({
     importButton.setAttribute("aria-label", t("Import favorite cards from text"));
     importButton.setAttribute("aria-haspopup", "dialog");
     importButton.setAttribute("aria-expanded", "false");
+    const helpButton = element("button", "cpw-prompt-card-library__help", "?");
+    helpButton.type = "button";
+    const help = element("ul", "cpw-prompt-card-library__tips");
+    help.id = `cpw-category-tips-${++favoriteTooltipSequence}`;
+    help.setAttribute("role", "tooltip");
+    help.hidden = true;
+    helpButton.setAttribute("aria-describedby", help.id);
+    const refreshHelp = () => {
+        helpButton.setAttribute("aria-label", t("Category tips"));
+        help.replaceChildren(
+            element("li", "", t("Hover over a category to see its contents.")),
+            element("li", "", t("Drag categories to reorder them.")),
+            element("li", "", t("Right-click a category to open its menu.")),
+        );
+    };
+    refreshHelp();
+    helpButton.addEventListener("pointerenter", () => { help.hidden = false; });
+    helpButton.addEventListener("focus", () => { help.hidden = false; });
+    helpButton.addEventListener("pointerleave", () => { help.hidden = true; });
+    helpButton.addEventListener("blur", () => { help.hidden = true; });
     const closeButton = element("button", "cpw-prompt-card-library__close", "×");
     closeButton.type = "button";
     closeButton.title = t("Close");
@@ -1519,7 +1539,7 @@ export function openPromptCardLibraryMenu({
     status.setAttribute("aria-live", "polite");
     status.append(statusText);
     status.hidden = true;
-    header.append(heading, importButton, status, closeButton);
+    header.append(heading, importButton, status, helpButton, closeButton);
     const panels = element("div", "cpw-prompt-card-library__panels");
     const resizeHandle = element("div", "cpw-prompt-card-library__resize-handle");
     resizeHandle.tabIndex = 0;
@@ -1527,7 +1547,7 @@ export function openPromptCardLibraryMenu({
     resizeHandle.setAttribute("aria-orientation", "horizontal");
     resizeHandle.title = t("Resize Favorite Cards");
     resizeHandle.setAttribute("aria-label", t("Resize Favorite Cards"));
-    root.append(header, panels, resizeHandle);
+    root.append(header, panels, resizeHandle, help);
     document.body.append(root);
 
     let library = service.library;
@@ -1808,7 +1828,7 @@ export function openPromptCardLibraryMenu({
                 status.title = "";
                 status.removeAttribute("aria-label");
                 status.classList.remove("cpw-prompt-card-library__status--error");
-                header.insertBefore(status, closeButton);
+                header.insertBefore(status, helpButton);
             }, FAVORITE_STATUS_TRANSITION_MS);
             return;
         }
@@ -1821,7 +1841,7 @@ export function openPromptCardLibraryMenu({
         status.setAttribute("role", error ? "alert" : "status");
         status.setAttribute("aria-live", error ? "assertive" : "polite");
         if (error) header.after(status);
-        else header.insertBefore(status, closeButton);
+        else header.insertBefore(status, helpButton);
         status.classList.remove("cpw-prompt-card-library__status--visible");
         void status.offsetWidth;
         status.classList.add("cpw-prompt-card-library__status--visible");
@@ -2950,7 +2970,6 @@ export function openPromptCardLibraryMenu({
         button.disabled = categoryControlsLocked;
         button.dataset.libraryLevel = String(level);
         button.dataset.categoryId = category.id;
-        button.title = t("Drag to reorder; right-click for category actions");
         button.setAttribute("aria-haspopup", "menu");
         button.classList.toggle(
             "cpw-prompt-card-library__row-main--selected",
@@ -3643,6 +3662,11 @@ export function openPromptCardLibraryMenu({
         ) return;
         if (event.key === "Escape") {
             event.preventDefault();
+            if (!help.hidden) {
+                help.hidden = true;
+                event.stopImmediatePropagation();
+                return;
+            }
             if (deleteController.disarm()) {
                 event.stopImmediatePropagation();
                 return;
@@ -3711,6 +3735,7 @@ export function openPromptCardLibraryMenu({
         const title = localizedWindowTitle();
         root.setAttribute("aria-label", title);
         heading.textContent = title;
+        refreshHelp();
         importButton.textContent = t("Import");
         importButton.title = t("Import favorite cards from text");
         importButton.setAttribute("aria-label", t("Import favorite cards from text"));

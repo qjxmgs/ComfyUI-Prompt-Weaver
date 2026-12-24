@@ -4241,7 +4241,7 @@
 
 .cpw-prompt-card-library__heading {
     min-width: 0;
-    flex: 0 0 auto;
+    flex: 0 1 auto;
     overflow: hidden;
     font-size: 13px;
     text-overflow: ellipsis;
@@ -4280,11 +4280,46 @@
     cursor: wait;
 }
 
+.cpw-prompt-card-library__help {
+    margin-left: auto;
+    flex: 0 0 26px;
+    height: 26px;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    color: inherit;
+    background: transparent;
+    font: 700 15px/1 Inter, system-ui, sans-serif;
+    cursor: help;
+}
+
+.cpw-prompt-card-library__help:is(:hover, :focus-visible) {
+    background: color-mix(in srgb, var(--p-primary-color, #7c6df2) 32%, transparent);
+}
+
+.cpw-prompt-card-library__tips {
+    position: absolute;
+    top: 38px;
+    right: 8px;
+    z-index: 5;
+    max-width: calc(100% - 16px);
+    margin: 0;
+    padding: 9px 14px 9px 28px;
+    border: 1px solid var(--border-color, #4b4d52);
+    border-radius: 6px;
+    background: var(--comfy-menu-bg, #202124);
+    box-shadow: 0 4px 14px rgb(0 0 0 / 24%);
+    list-style: disc outside;
+    line-height: 1.75;
+    pointer-events: none;
+}
+
 .cpw-prompt-card-library__close {
     width: 26px;
     height: 26px;
     min-width: 26px;
-    margin-left: auto;
     display: grid;
     place-items: center;
     padding: 0;

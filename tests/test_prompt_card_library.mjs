@@ -649,7 +649,7 @@ test("frontend integrates compact card and editor actions with responsive cascad
     assert.match(gridSource, /header\.append\(toggleLabel, titleShell\)/);
     assert.doesNotMatch(gridSource, /cpw-prompt-grid__card-actions/);
     assert.match(gridSource, /openPromptCardFavoriteCascade\(\{/);
-    assert.match(gridSource, /prompt_card_library\.js\?v=20261113-card-inputs/);
+    assert.match(gridSource, /prompt_card_library\.js\?v=category-tips-v1/);
     assert.match(gridSource, /prompt_toggle_grid\.css\?v=[\w-]+/);
     assert.match(gridSource, /promptNeedsFullPreview\(shownPrompt, input\.value, textWidth, contentWidth\)/);
     assert.match(gridSource, /promptTooltip\.textContent = exampleImageId \? t\("Loading example image…"\) : shownPrompt/);
@@ -714,13 +714,15 @@ test("frontend integrates compact card and editor actions with responsive cascad
     assert.match(favoriteSource, /t\("Favorite card library request failed \(HTTP \{status\}\)"/);
     assert.doesNotMatch(favoriteSource, /Prompt Card Favorites|prompt card favorites/);
     assert.match(favoriteSource, /FAVORITE_STATUS_VISIBLE_MS = 3_000/);
-    assert.match(favoriteSource, /header\.append\(heading, importButton, status, closeButton\)/);
+    assert.match(favoriteSource, /header\.append\(heading, importButton, status, helpButton, closeButton\)/);
+    assert.doesNotMatch(favoriteSource, /Drag to reorder; right-click for category actions/);
+    assert.match(favoriteSource, /element\("ul", "cpw-prompt-card-library__tips"\)/);
     assert.match(favoriteSource, /client\.importCards\(targetCategoryId, parsed\.cards\)/);
     assert.match(favoriteSource, /const parsed = parseCurrent\(\);[\s\S]*renderPreview\(parsed\);/);
     assert.match(favoriteSource, /cpw-prompt-card-import__textarea/);
     assert.match(favoriteSource, /t\("Preview"\)/);
     assert.match(favoriteSource, /t\("Confirm Import"\)/);
-    assert.match(favoriteSource, /root\.append\(header, panels, resizeHandle\)/);
+    assert.match(favoriteSource, /root\.append\(header, panels, resizeHandle, help\)/);
     assert.doesNotMatch(favoriteSource, /root\.append\(header, status, panels/);
     assert.match(favoriteSource, /statusVisibleTimer = setTimeout\(\(\) => \{[\s\S]*setStatus\(""\);[\s\S]*FAVORITE_STATUS_VISIBLE_MS/);
     assert.match(favoriteSource, /if \(error\) header\.after\(status\)/);

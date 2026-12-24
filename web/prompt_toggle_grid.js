@@ -33,7 +33,7 @@ import {
     promptCardFavoriteSnapshot,
     replacePromptGridItemWithFavorite,
     materializeRandomFavoriteExecution,
-} from "./prompt_card_library.js?v=20261113-card-inputs";
+} from "./prompt_card_library.js?v=category-tips-v1";
 import {
     connectPromptWeaverI18n,
     formatDateTime,
@@ -773,7 +773,7 @@ function ensureStylesheet() {
     const link = document.createElement("link");
     link.id = id;
     link.rel = "stylesheet";
-    link.href = new URL("./prompt_toggle_grid.css?v=20261113-card-inputs", import.meta.url).href;
+    link.href = new URL("./prompt_toggle_grid.css?v=category-tips-v1", import.meta.url).href;
     document.head.append(link);
 }
 
